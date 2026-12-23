@@ -6,7 +6,7 @@ An interactive detective story that teaches how to read an argument map, by Dōn
 
 **Read it:** https://donawarren-netizen.github.io/disappearing-diamonds/
 
-The whole page is one file, `index.html`.
+The whole page is one file, `index.html`. The printable Word version is in `downloads/`.
 
 ## Credits
 
