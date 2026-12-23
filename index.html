@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Case of the Disappearing Diamonds</title>
+<meta name="claude:search" content="An interactive detective story that teaches how to read an argument map. The reader turns pages while an inspector's notebook draws each map one connection at a time, and selecting a line on the map reads that connection in words. Deep plum hotel cover with a vanishing diamond necklace, white notebook pages. Also: critical thinking lesson, argument mapping tutorial.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Limelight&display=swap">
+<!--
+  Story, maps and wording: Dōna Warren.
+  The map layout below is adapted from "argument-mapping-live-maps".
+  Copyright (c) 2026 Simon Cullen. MIT License: Permission is hereby granted, free of charge, to any person obtaining a
+  copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+  of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+  Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+  TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+  OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+  OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d121c);--ink:light-dark(#241722,#f3eaf1);--soft:light-dark(#5d4b5a,#c9b7c6);--rule:light-dark(#cdbfca,#574453);--plum:#48143d;--deep:#330c2b;--ice:#c5ebff;--desk:light-dark(#efe6ed,#2b1b29);--focus:light-dark(#0b5cad,#9fd8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 'Atkinson Hyperlegible',Verdana,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+
+header{background:var(--plum);color:#fff;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+header :focus-visible,.cover :focus-visible{outline-color:#fff}
+header p{margin:0 auto 0 0;font:20px/1.2 Limelight,Georgia,serif}
+header nav{display:flex;flex-wrap:wrap;gap:0 4px}
+header nav button{min-height:44px;padding:4px 12px;border:0;background:none;border-bottom:3px solid transparent}
+header nav button:hover{background:var(--deep)}
+header nav [aria-current]{border-color:var(--ice);font-weight:700}
+
+.cover{flex:1;background:var(--plum);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px 4vw;align-items:center;padding:clamp(24px,5vw,64px) max(16px,5vw)}
+.cover h1{margin:0;font:400 clamp(34px,4.6vw,52px)/1.08 Limelight,Georgia,serif;text-wrap:balance}
+.cover .or{margin:14px 0 26px;font-size:22px;line-height:1.3;color:var(--ice)}
+.cover p{max-width:34em;margin:0 0 18px}
+.cover .by{font-size:15px;margin-top:28px}
+.cover svg{width:100%;height:auto;display:block}
+.go{min-height:48px;padding:8px 26px;border:0;border-radius:4px;background:var(--ice);color:#241722;font-weight:700}
+.go:hover{background:#fff}
+
+.desk{flex:1;display:grid;grid-template-columns:minmax(0,24fr) minmax(0,36fr)}
+.desk.is-wide{display:block}
+.story{padding:28px max(16px,3vw) 24px;max-width:42em}
+.is-wide .story{max-width:none}
+.story h2{margin:0 0 18px;font:400 26px/1.2 Limelight,Georgia,serif;text-wrap:balance}
+.story h2:focus{outline:none}
+.story p{margin:0 0 1em}
+.is-wide .story p{max-width:42em}
+mark{background:#ffe75c;color:#1d1720;font-weight:700;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ref{display:inline;padding:0;border:0;background:none;text-align:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:.2em;border-radius:2px}
+.ref.is-lit{background:var(--ice);color:#1d1720;box-shadow:0 0 0 2px var(--ice)}
+
+.book{background:var(--desk);padding:24px max(16px,2.4vw)}
+.page{position:sticky;top:16px;background:#fff;color:#1f1a1e;border-radius:4px 4px 10px 10px;padding:42px 14px 14px;box-shadow:0 2px 0 #cfc3cc,0 5px 0 #fff,0 6px 0 #cfc3cc,0 14px 24px -10px #0006}
+.page::before{content:'';position:absolute;inset:-9px 18px auto;height:34px;background:radial-gradient(circle at 50% 24px,#4b3a47 4.5px,transparent 5px),linear-gradient(90deg,transparent calc(50% - 2px),#8d8089 calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px)) 0 0/26px 24px;background-size:26px 34px,26px 24px;background-repeat:repeat-x}
+.say{margin:10px 0 0;padding:10px 6px 0;border-top:1px solid #cdc3ca;font-size:16px;line-height:1.45;min-height:3.9em}
+
+.map{position:relative;line-height:1.35;color:#1f1a1e}
+.map ul{list-style:none;margin:0;padding:0}
+.map li{margin:0}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.map path{fill:none;stroke-width:2.5}
+.map .yes{stroke:#1d7a3a}.map .no{stroke:#c4201a}
+.map .is-lit{stroke-width:5}
+.box,.tag{position:absolute;top:0;left:0}
+.box{padding:.5em .7em .55em;border:2px solid #1f1a1e;border-radius:9px;background:#fff;text-align:center}
+.box.dark{background:#4d4a4c;color:#fff;border-color:#111;border-radius:0}
+.box.is-lit{background:#c5ebff;color:#111}
+.tag{min-width:28px;min-height:26px;padding:0 7px;border:0;border-radius:13px;background:#fff;font-weight:700;line-height:26px;text-align:center;white-space:nowrap}
+.tag.yes{color:#1d7a3a}.tag.no{color:#c4201a}
+button.tag:hover,button.tag[aria-pressed=true]{background:#1f1a1e;color:#fff}
+.map .is-new{animation:in .5s ease-out}
+@keyframes in{from{opacity:0}}
+.map.list :is(.box,.tag){position:relative;display:block;width:fit-content;text-align:left;font-size:16px}
+.map.list .grp{margin:8px 0 0 8px;padding-left:12px;border-left:3px solid #1d7a3a}
+.map.list .grp.no{border-left:3px dashed #c4201a}
+.map.list .grp>ul>li+li{margin-top:8px}
+.map.list .tag{margin-bottom:4px}
+.map.list .tag::after{content:attr(data-what);font-weight:400;color:inherit}
+
+.page #view{overflow:auto;max-height:max(300px,calc(100vh - 304px));padding:0 2px 2px}
+.five{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:16px}
+.five>li{background:#fff;color:#1f1a1e;padding:16px;border:1px solid var(--rule);border-radius:4px;display:flex;flex-direction:column}
+.five h3{min-height:2.6em;margin:0 0 8px;font-size:18px;line-height:1.3}
+.five .map{margin-block:auto}
+.five p{margin:10px 0 0}
+
+footer{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,3vw);background:var(--bg);border-top:1px solid var(--rule)}
+footer button{min-width:96px;min-height:44px;padding:4px 18px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:700}
+footer #next{background:var(--ink);color:var(--bg)}
+footer p{margin:0;color:var(--soft);font-size:15px;text-align:center}
+html{scroll-padding-bottom:72px}
+@media(max-width:1040px){.page #view{max-height:none}.five h3{min-height:0}.desk{display:block}.story{padding-bottom:8px;max-width:none}.page{position:relative;top:0}.cover{grid-template-columns:minmax(0,1fr);align-content:center}.cover svg{order:-1;max-width:440px}}
+@media(max-width:480px){footer{gap:6px}header p{font-size:18px}header nav button{padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.map .is-new{animation:none}}
+</style>
+</head>
+<body>
+
+<header id="top" hidden>
+  <p>The Disappearing Diamonds</p>
+  <nav aria-label="Chapters">
+    <button type="button" data-to="0">Cover</button>
+    <button type="button" data-ch="1">Chapter 1</button>
+    <button type="button" data-ch="2">Chapter 2</button>
+    <button type="button" data-ch="3">Chapter 3</button>
+  </nav>
+</header>
+
+<main class="cover" id="cover">
+  <div>
+    <h1 id="title" tabindex="-1">The Case of the Disappearing Diamonds</h1>
+    <p class="or"><i>or</i> How to Read an Argument Map</p>
+    <p>During a dinner party at the famous Hotel Posh, Ima Richman’s diamond necklace, valued at $100,000, went missing from the hotel safe in her room. The next day, Inspector Reasoner and Detective Clewell arrived at the hotel and questioned the manager, Mr. Brown.</p>
+    <button type="button" class="go" data-to="1">Open the case</button>
+    <p class="by">Dōna Warren, The University of Wisconsin-Stevens Point</p>
+  </div>
+  <svg id="necklace" viewBox="0 0 600 430" role="img" aria-label="A diamond necklace. Its stones fade to empty outlines from left to right."></svg>
+</main>
+
+<main class="desk" id="desk" hidden>
+  <div class="story" id="story">
+    <h2 id="chapter" tabindex="-1"></h2>
+
+    <!-- Each section is one page. data-map: which map. data-show: what is on it so far ("all" for the whole map). -->
+    <section data-ch="1" data-map="white" data-show="all">
+      <p>Mr. Brown said, “It’s obvious that the housekeeper, Miss White, stole the necklace. For one thing, she openly admired the necklace when she saw Mrs. Richman wearing it the other day. For another thing, she was very nervous when questioned by the hotel detectives, and only guilty people get nervous when questioned by detectives.”</p>
+      <p>After meeting with Brown, Reasoner wrote the following in the notebook that he always carried.</p>
+      <p>“What’s that?” Clewell asked.</p>
+      <p>“It’s an argument map,” Reasoner answered.</p>
+      <p>Clewell looked puzzled. “Argument?” he said. “I don’t remember hearing a dispute.”</p>
+    </section>
+    <section data-ch="1" data-map="white" data-show="1">
+      <p>“Oh, I don’t mean <em>that</em> kind of argument,” Reasoner quickly clarified, “For our purposes, <mark>an argument is a unit of reasoning that attempts to establish that one claim is true by citing other claims as evidence</mark>.</p>
+      <p>I like to map arguments because <mark>an argument map clearly shows the claims that are being made and the connections between those claims.</mark> For instance, Brown’s conclusion is that White stole the necklace. That’s the claim Brown is trying to establish as true, so I put it at the top and gave it the number 1. I always put the main conclusion at the top and I always give it number 1. Numbering the claims can be useful when we have a lot of claims, but if we don’t have many claims, we don’t need to number them.</p>
+    </section>
+    <section data-ch="1" data-map="white" data-show="1 2 A">
+      <p>Brown gave us two distinct lines of reasoning to convince us that White stole the necklace. First, he noted that White openly admired Richman’s necklace (Claim 2). Brown is taking that as a reason to believe that White stole the necklace (Claim 1), so I placed Claim 2 underneath Claim 1 and drew a green line from Claim 2 to Claim 1 to represent that relationship of <mark>support</mark>. We can call that support relationship an ‘<mark>inference</mark>,’ if we want. I often give letters to these inference lines so I can easily refer to them later.</p>
+    </section>
+    <section data-ch="1" data-map="white" data-show="1 2 A 3 4 B">
+      <p>Second, Brown said that White acted nervous when questioned by the hotel detectives (Claim 3) and that only guilty people get nervous when questioned by detectives (Claim 4). Neither of those claims has anything to do with the first line of reasoning. Claims 3 and 4 are <mark>independent</mark> of Claim 2. But Claims 3 and 4 <em>do</em> work together to support White’s guilt. They are <mark>dependent</mark> upon each other. To show this, I joined Claims 3 and 4 with a bracket and drew a green inference line from that bracket to Brown’s conclusion. I gave that inference line the letter B.</p>
+    </section>
+    <section data-ch="1" data-map="white" data-show="1 2 A 3 4 B 5 C">
+      <p>Having represented Brown’s reasoning in this way, I noticed that Claim 4 was obviously false. People can be nervous when questioned by detectives for many reasons, so I wrote that down as Claim 5 and positioned it as an objection to Claim 4 by placing Claim 5 underneath Claim 4 and drawing Line C between them. Of course, because I certainly don’t want to give the impression that I’m <em>supporting</em> Claim 4 with Claim 5, I used red ink for that line, and I put a dash through it for good measure. Also, because it can be hard to keep track of what claims are being offered in support of a conclusion and what claims are acting as objections to it, I wrote my objection in a different kind of box. <mark>I call an objection like Claim 5, which attempts to show that the claim above it isn’t true, a ‘Not-So Objection.’</mark> Claim 5 essentially points upward at Claim 4 and says, ‘That’s not so.’”</p>
+    </section>
+    <section data-ch="1" data-map="white" data-show="1 2 A 3 4 B 5 C">
+      <p>“That’s fine,” interjected Clewell, “We can call Claim 5 a ‘Not-So Objection.’ But what should we call lines like C? I know that lines like A and B are called ‘inferences.’ Line A is the inference between Claim 2 and Claim 1, and Line B is the inference between 3 and 4, taken together, and 1. But what is Line C? Is that an inference too?”</p>
+      <p>“Excellent question, Clewell!” Reasoner responded. “Strangely enough, there’s not a generally accepted term for lines like C, but we <em>don’t</em> want to call them ‘inferences’ because an inference is a <em>support</em> relationship. If Line C were an <em>inference</em> then I would be giving Claim 5 as a reason to think that Claim 4 is <em>true</em>, but I’m doing the <em>opposite</em> of that. I’m giving Claim 5 as a reason to think that Claim 4 is <em>false</em>, so I want to call Line C something that means the <em>opposite</em> of ‘<b><i>in</i></b>ference.’”</p>
+      <p>Clewell groaned slightly. “Let me guess. You call them ‘<mark>outferences</mark>.’”</p>
+      <p>“You know me well, Clewell!” Reasoner laughed. “Indeed, I do. Line C is an outference line.</p>
+    </section>
+    <section data-ch="1" data-map="white" data-show="1 2 A 3 4 B 5 C 6 D">
+      <p>The next thing I noticed was that Claim 2, the observation that White admired the necklace, isn’t a good reason to think that she stole it. People admire many things that they don’t go on to steal. That’s another objection to Brown’s argument, which I wrote as Claim 6. But note that Claim 6 doesn’t deny that White admired the necklace (Claim 2). It doesn’t even deny that she stole the necklace (Claim 1). It simply denies that Claim 2 is a <em>good reason to believe</em> Claim 1. It’s an objection to Inference A, so I put it in a box next to Claim 2 with a red outference line over it. I could also aim the objection directly at Inference A, if I wanted to. The important point is I’m not denying that Claim 2 is true. I’m saying that Claim 2 <em>doesn’t matter</em>. <mark>I call an objection like Claim 6, which attempts to show that another claim can’t do the job it tries to do, a ‘So-What Objection.’</mark> Claim 6 essentially points sideways at Claim 2 and says, ‘That might be true. But so what?’</p>
+      <p>At this point, I’ve objected to both of the lines of reasoning advanced by Brown. This means that Brown hasn’t given us reason to think that White is guilty. Could she be guilty anyway? Of course. But we shouldn’t decide that she’s guilty on the basis of Brown’s shoddy thinking.”</p>
+    </section>
+
+    <section data-ch="2" data-map="brown" data-show="all">
+      <p>The next person to be questioned by Reasoner and Clewell was Mrs. Grey, the hotel detective. “I hate to say this,” she said, “but as far as I can see, the manager, Mr. Brown, stole the necklace. I could tell right away that the safe wasn’t forced open, so whoever took the necklace knew the combination. And only the manager knows the combinations to our room safes.”</p>
+      <p>At this point, Reasoner’s phone rang. After a short conversation, Reasoner hung up, dismissed Grey, and wrote in the notebook some more. He eventually handed the notebook to Clewell. “Take a look at this,” Reasoner said.</p>
+    </section>
+    <section data-ch="2" data-map="brown" data-show="1 2 3 4 A B">
+      <p>“Grey has concluded that Brown stole the necklace (Claim 1). How? Well, the safe wasn’t forced open (Claim 2), which leads Grey to think that whoever took the necklace knew the combination (Claim 3). That, combined with Grey’s conviction that only Brown knew the combination (Claim 4) naturally inclines Grey to conclude that Brown made off with the necklace.</p>
+    </section>
+    <section data-ch="2" data-map="brown" data-show="1 2 3 4 A B 5 6 C">
+      <p>I must admit that I was pretty convinced by this, but <em>then</em> I got a call from the crime lab. Turns out Brown’s fingerprints weren’t on the safe (Claim 5). And because whoever stole the necklace would have left fingerprints on the safe (Claim 6), we have good reason to think that Brown <em>didn’t</em> steal the necklace after all.</p>
+    </section>
+    <section data-ch="2" data-map="brown" data-show="1 2 3 4 A B 5 6 C 7 D">
+      <p>This posed a problem. If Grey’s argument were sound, then Brown would be the thief. But Brown <em>can’t</em> be the thief, so something is wrong with Grey’s argument. But what? It’s true that the safe wasn’t forced. Claim 2 is fine. And it follows from this that the thief must have known the combination (Claim 3), so Inference B is solid. But what about Claim 4? Is it true that only Brown knew the combination? Surely not. Ima Richman, the owner of the necklace knew it too, so I added Claim 7 to the map.</p>
+      <p>I do believe we’ve solved this, Clewell! But first, I need to look into some things.”</p>
+    </section>
+
+    <section data-ch="3" data-map="richman" data-show="all">
+      <p>A few days later, at the office, Inspector Reasoner handed Detective Clewell the final map.</p>
+      <p>“What do you think of this?” he asked.</p>
+      <p>“I admit that I’m a bit confused,” Clewell responded, “I see you’ve concluded that Ima Richman staged the robbery herself. Quite the shocker there! But after that, I get lost in the lines and boxes.”</p>
+      <p>“That’s not surprising,” said Reasoner. “You know how to read every part of this map, but it might not be clear where to begin. And if we don’t take it a step at a time, things tend to run together. Let’s first review how to read each of the relationships.”</p>
+    </section>
+    <section data-ch="3">
+      <p>Reasoner showed Clewell the following page near the back of his notebook:</p>
+      <h3 class="sr">The Five Basic Connections</h3>
+      <ol class="five">
+        <li><h3>1) The Support Relationship</h3><div class="map" data-mini="support"></div><p>Claim 2 is a reason to believe Claim 1. This relationship, indicated by the line connecting Claim 2 to Claim 1, is an <b><i>inference</i>.</b></p></li>
+        <li><h3>2) The Dependent Reason Relationship</h3><div class="map" data-mini="dependent"></div><p>Claim 2 and Claim 3, taken together, constitute a reason to believe Claim 1.</p></li>
+        <li><h3>3) The Independent Reason Relationship</h3><div class="map" data-mini="independent"></div><p>Claim 2 and Claim 3 are each, independently, a reason to believe Claim 1.</p></li>
+        <li><h3>4) The “Not So” Objection Relationship</h3><div class="map" data-mini="notso"></div><p>Claim 2 is a reason to deny Claim 1. We can call this relationship, indicated by the line connecting Claim 2 to Claim 1, an <b><i>outference</i>.</b></p></li>
+        <li><h3>5) The “So What” Objection Relationship</h3><div class="map" data-mini="sowhat"></div><p>Claim 3 shows that Claim 2 is not a good reason to believe Claim 1. This is another kind of outference.</p></li>
+      </ol>
+    </section>
+    <section data-ch="3" data-map="richman" data-show="all">
+      <p>“To read any map,” continued Reasoner, “remember two things. First, <mark>it’s often a good idea to start reading at the top and work our way down.</mark> And second, <mark><i>we should read only one relationship at a time</i></mark>. After all, the value of a map is that it shows us how all of the claims are connected to each other, so we should read the map step by step, connection by connection.</p>
+    </section>
+    <section data-ch="3" data-map="richman" data-show="1 2 3 A B">
+      <p>“What’s the reason to think that Ima Richman staged the robbery, Claim 1? The fact that she must have removed the necklace from the safe herself, Claim 2. And why should we think that she removed the necklace from the safe herself? Why, the fact that only her fingerprints were on the safe, Claim 3!</p>
+    </section>
+    <section data-ch="3" data-map="richman" data-show="1 2 3 A B 4 C">
+      <p>This seemed to me to be compelling evidence of Richman’s guilt, but something bothered me. Why would a respectable member of society falsely claim that a valuable piece of property had been stolen? I could imagine someone saying that Ima Richman had no motive to stage the theft of her necklace, Claim 4, and give that as a reason to deny she did any such thing. At this point, my map had Claims 1, 2, 3 and 4.</p>
+    </section>
+    <section data-ch="3" data-map="richman" data-show="1 2 3 A B 4 C 5 6 D 7 E">
+      <p>I needed to assess the strength of the objection to my conclusion, so I did a little digging. And guess what I found? Ima Richman had insured her necklace against theft, Claim 5, and she needed the insurance money, Claim 6. Taken together, those facts gave me reason to deny Claim 4, the assertion that Richman lacked a motive to stage the theft. And why should we think that she needed the insurance money, Claim 6? Because, unbeknownst to her friends and family, Ima Richman had gambling debts, Claim 7.</p>
+    </section>
+    <section data-ch="3" data-map="richman" data-show="1 2 3 A B 4 C 5 6 D 7 E 8 F">
+      <p>Of course, someone could deny that Richman needed the <em>insurance</em> money in particular, thereby rejecting Claim 6, by saying that she could have simply <em>sold</em> the necklace or liquidated other assets to raise the necessary funds, Claim 8.</p>
+    </section>
+    <section data-ch="3" data-map="richman" data-show="1 2 3 A B 4 C 5 6 D 7 E 8 F 9 10 G">
+      <p>But I think we can reject that as a genuine possibility. Selling the necklace or liquidating other assets would have raised questions about why Richman needed the money, Claim 9, and it was important to Richman to keep her gambling debts a secret, Claim 10.</p>
+    </section>
+    <section data-ch="3" data-map="richman" data-show="all">
+      <p>As you can see, Claims 4 and 8 are objections that I imagined someone leveling at my argument, so I put them in a different kind of box. That isn’t strictly <em>necessary</em>. We could figure out what the objections are simply by tracing the reasoning, but it can be <em>very useful</em> to visually distinguish between claims that support the conclusion and claims that are given as objections.”</p>
+      <p>“I should say so!” admitted Clewell, “But one thing bothers me. I feel like with some more practice, I’ll be able to <em>read</em> a map reasonably well. But I’m still a bit unclear about how to evaluate an argument. How can I do that most effectively?”</p>
+      <p>“Excellent question, Clewell,” said Reasoner. “But I’m afraid we don’t have time to address it before we start our next case.”</p>
+    </section>
+  </div>
+
+  <div class="book" id="book" role="region" aria-label="Reasoner’s notebook">
+    <div class="page">
+      <div id="view"><div class="map" id="map"></div></div>
+      <p class="say" id="say" aria-live="polite"></p>
+    </div>
+  </div>
+</main>
+
+<footer id="bar" hidden>
+  <button type="button" id="back">Back</button>
+  <p id="count"></p>
+  <button type="button" id="next">Next</button>
+</footer>
+
+<script>
+{
+/* ---- the maps ---- k: number, t: words, dark: an objector's box, g: what is under it.
+   In a group, l: letter, no: an outference, side: a So-What objection, drawn beside the claim it is about. */
+const MAPS = {
+  white: { k: 1, t: 'White stole Ima Richman’s necklace.', g: [
+    { l: 'A', c: [{ k: 2, t: 'White openly admired the necklace.', g: [
+      { l: 'D', no: 1, side: 1, c: [{ k: 6, dark: 1, t: 'People admire many things that they don’t go on to steal.' }] }] }] },
+    { l: 'B', c: [{ k: 3, t: 'White acted nervous when questioned by the hotel detectives.' },
+      { k: 4, t: 'Only guilty people get nervous when questioned by detectives.', g: [
+        { l: 'C', no: 1, c: [{ k: 5, dark: 1, t: 'People can be nervous when questioned by detectives for many reasons.' }] }] }] }] },
+  brown: { k: 1, t: 'Brown stole Ima Richman’s necklace.', g: [
+    { l: 'A', c: [{ k: 3, t: 'Whoever took the necklace knew the combination to the safe.', g: [
+      { l: 'B', c: [{ k: 2, t: 'The safe wasn’t forced open.' }] }] },
+      { k: 4, t: 'Only Brown knew the combination to the safe.', g: [
+        { l: 'D', no: 1, c: [{ k: 7, dark: 1, t: 'Richman knew the combination to the safe.' }] }] }] },
+    { l: 'C', no: 1, c: [{ k: 5, dark: 1, t: 'Brown’s fingerprints weren’t on the safe.' },
+      { k: 6, dark: 1, t: 'Whoever stole the necklace would have left fingerprints on the safe.' }] }] },
+  richman: { k: 1, t: 'Ima Richman staged the robbery.', g: [
+    { l: 'A', c: [{ k: 2, t: 'Richman removed the necklace from the safe herself.', g: [
+      { l: 'B', c: [{ k: 3, t: 'Only Ima Richman’s fingerprints were on the safe.' }] }] }] },
+    { l: 'C', no: 1, c: [{ k: 4, dark: 1, t: 'Ima Richman had no motive to stage the theft of her necklace.', g: [
+      { l: 'D', no: 1, c: [{ k: 5, t: 'Ima Richman had insured her necklace against theft.' },
+        { k: 6, t: 'Ima Richman needed the insurance money.', g: [
+          { l: 'E', c: [{ k: 7, t: 'Ima Richman had gambling debts.' }] },
+          { l: 'F', no: 1, c: [{ k: 8, dark: 1, t: 'Ima Richman could have sold the necklace or liquidated other assets.', g: [
+            { l: 'G', no: 1, c: [{ k: 9, t: 'Selling the necklace or liquidating other assets would have raised questions about why she needed the money.' },
+              { k: 10, t: 'Ima Richman wanted to keep her gambling debts a secret.' }] }] }] }] }] }] }] }] },
+};
+const mini = (k, dark) => ({ k, plain: 1, dark, t: `Claim ${k}` });
+const MINI = {
+  support: { ...mini(1), g: [{ c: [mini(2)] }] },
+  dependent: { ...mini(1), g: [{ c: [mini(2), mini(3)] }] },
+  independent: { ...mini(1), g: [{ c: [mini(2)] }, { c: [mini(3)] }] },
+  notso: { ...mini(1), g: [{ no: 1, c: [mini(2, 1)] }] },
+  sowhat: { ...mini(1), g: [{ c: [{ ...mini(2), g: [{ no: 1, side: 1, c: [mini(3, 1)] }] }] }] },
+};
+const TITLES = { 1: 'Chapter 1 - The Case Against the Housekeeper', 2: 'Chapter 2 - The Case Against the Manager', 3: 'Chapter 3 - The Solution' };
+
+const $ = id => document.getElementById(id);
+const name = g => `${g.no ? 'Outference' : 'Inference'}${g.l ? ` ${g.l}` : ''}`;
+/** A connection in words, in the wording of the Five Basic Connections page. */
+const read = g => {
+  const who = g.c.map(c => `Claim ${c.k}`).join(' and ');
+  if (g.side) return `${who} shows that Claim ${g.up.k} is not a good reason to believe Claim ${g.up.up.up.k}.`;
+  return `${who}${g.c.length > 1 ? ', taken together, constitute' : ' is'} a reason to ${g.no ? 'deny' : 'believe'} Claim ${g.up.k}.`;
+};
+
+/* ---- drawing a map ---- nested lists of real text, placed as a diagram; a plain list where a diagram won't fit */
+class ArgMap {
+  constructor(host, root) {
+    this.host = host; this.root = root; this.lit = []; this.seen = new Set(); this.nodes = []; this.groups = [];
+    const claim = (c, up) => {
+      c.up = up; this.nodes.push(c);
+      return `<li><div class="box${c.dark ? ' dark' : ''}" data-id="${c.k}">${c.plain ? '' : `<span class="sr">Claim </span>${c.k}) `}${c.t}</div>${c.g ? `<ul>${c.g.map(g => group(g, c)).join('')}</ul>` : ''}</li>`;
+    };
+    const group = (g, up) => {
+      g.up = up; g.id = g.l || `g${this.groups.length}`; this.groups.push(g);
+      const kind = g.no ? 'no' : 'yes', what = g.no ? (g.side ? ', a So-What objection' : ', a Not-So objection') : '';
+      const tag = g.l ? `<button type="button" class="tag ${kind}" data-id="${g.id}" data-what="${what}" aria-pressed="false"><span class="sr">${g.no ? 'Outference' : 'Inference'} </span>${g.l}</button>`
+        : `<span class="sr">${name(g)}</span>`;
+      return `<li class="grp ${kind}">${tag}<ul>${g.c.map(c => claim(c, g)).join('')}</ul></li>`;
+    };
+    host.innerHTML = `<svg aria-hidden="true"></svg><ul>${claim(root)}</ul>`;
+    this.svg = host.firstChild;
+    this.el = Object.fromEntries([...host.querySelectorAll('[data-id]')].map(e => [e.dataset.id, e]));
+    this.show(null);
+  }
+  /** ids: a Set of what is on the map so far, or null for everything. */
+  show(ids) {
+    const had = this.on; this.on = ids;
+    const fresh = id => had && !had.has(id);
+    this.nodes.forEach(c => { const e = this.el[c.k]; e.parentNode.hidden = !this.has(c.k); e.classList.toggle('is-new', !!fresh(String(c.k))); });
+    this.groups.forEach(g => { const e = this.el[g.id]; if (e) { e.parentNode.hidden = !this.has(g.id); e.classList.toggle('is-new', !!fresh(g.id)); } });
+    this.fit();
+  }
+  has(id) { return !this.on || this.on.has(String(id)); }
+  size(e, px, em) {
+    Object.assign(e.style, { fontSize: `${px}px`, width: 'max-content', maxWidth: em ? `${em * px}px` : 'none', transform: '' });
+    let w = Math.ceil(e.getBoundingClientRect().width) + 1;
+    if (em && e.offsetHeight > px * 3) { // wrapped: only as wide as the longest line
+      const r = document.createRange(); r.selectNodeContents(e);
+      const box = e.getBoundingClientRect();
+      w = Math.ceil(Math.max(...[...r.getClientRects()].filter(q => q.width > 1.5).map(q => q.right)) - box.left + .7 * px + 3);
+    }
+    e.style.maxWidth = 'none'; e.style.width = `${w}px`;
+    return { w, h: e.offsetHeight };
+  }
+  /** Finds the largest type that fits. The whole map is measured, so nothing moves as claims are added. */
+  fit() {
+    const wide = this.host.clientWidth;
+    if (!wide) return;
+    this.host.classList.remove('list');
+    const hid = [...this.host.querySelectorAll('[hidden]')];
+    hid.forEach(e => { e.hidden = false; });
+    const key = `${wide}/${innerHeight}`;
+    if (this.key !== key) {
+      const room = innerHeight - 310; let best = null;
+      for (const px of [16, 15, 14, 13]) for (const em of [15, 13.4, 12, 11, 10, 9.2]) {
+        const p = this.plan(px, em);
+        if (p.w <= wide && (!best || (best.h > room && p.h < best.h - 24))) best = { px, em, h: p.h };
+      }
+      this.best = best; this.key = key;
+    }
+    this.at = this.best && this.plan(this.best.px, this.best.em);
+    hid.forEach(e => { e.hidden = true; });
+    if (this.at) this.draw(wide); else this.list();
+  }
+  list() {
+    this.host.classList.add('list'); this.host.style.height = ''; this.svg.innerHTML = '';
+    Object.values(this.el).forEach(e => e.removeAttribute('style'));
+  }
+  /** Rows of claims, with each family tucked in as close as its outline allows. */
+  plan(px, em) {
+    const s = px / 16, G = { claim: 12 * s, group: 26 * s, family: 22 * s, turn: 10, under: 2, label: 2, arm: 9, air: 8 };
+    const S = {};
+    this.nodes.forEach(c => { S[c.k] = this.size(this.el[c.k], px, c === this.root ? 26 : em); });
+    this.groups.forEach(g => { S[g.id] = this.el[g.id] ? this.size(this.el[g.id], Math.max(15, px)) : { w: 0, h: 0 }; });
+    const below = c => (c.g || []).filter(g => !g.side), beside = c => (c.g || []).filter(g => g.side);
+    const drop = g => S[g.id].h + 14;
+    const tall = [], tag = [];
+    const scan = (c, d) => {
+      tall[d] = Math.max(tall[d] || 0, S[c.k].h, ...beside(c).map(g => drop(g) + S[g.c[0].k].h));
+      below(c).forEach(g => { tag[d + 1] = Math.max(tag[d + 1] || 0, S[g.id].h); g.c.forEach(x => scan(x, d + 1)); });
+    };
+    scan(this.root, 0);
+    const top = [2], bar = [];
+    for (let d = 1; d < tall.length; d++) {
+      bar[d] = top[d - 1] + tall[d - 1] + G.turn + G.under + Math.max(tag[d], 16) + G.label;
+      top[d] = bar[d] + G.arm + G.air;
+    }
+    const pos = {}, info = {};
+    const merge = (into, from, dx) => from.forEach(([l, r], k) => { const was = into.get(k); into.set(k, was ? [Math.min(was[0], l + dx), Math.max(was[1], r + dx)] : [l + dx, r + dx]); });
+    const apart = (a, b, gap) => { let need = -Infinity; b.forEach(([l], k) => { if (a.has(k)) need = Math.max(need, a.get(k)[1] - l + gap); }); return need; };
+    const row = (list, d) => {
+      const edge = new Map(); let x = 0;
+      const items = list.flatMap(c => [{ c }, ...beside(c).map(g => ({ c: g.c[0], g }))]).map(i => {
+        const { w } = S[i.c.k];
+        Object.assign(i, { x, mid: x + w / 2, under: !i.g && below(i.c).length ? family(i.c, d + 1) : null });
+        x += w + G.claim; return i;
+      });
+      const width = x - G.claim;
+      edge.set(d, [0, width]);
+      const runs = [];
+      items.filter(i => i.under).forEach(i => {
+        let run = { of: [{ i, dx: 0 }], edge: new Map(i.under.edge), sum: i.mid };
+        while (runs.length) {
+          const last = runs.at(-1), dist = apart(last.edge, run.edge, G.family);
+          if (run.sum / run.of.length >= last.sum / last.of.length + dist) break;
+          merge(last.edge, run.edge, dist);
+          run = { of: [...last.of, ...run.of.map(o => ({ i: o.i, dx: o.dx + dist }))], edge: last.edge, sum: last.sum + run.sum - run.of.length * dist };
+          runs.pop();
+        }
+        runs.push(run);
+      });
+      runs.forEach(run => run.of.forEach(o => { o.i.at = run.sum / run.of.length + o.dx; merge(edge, o.i.under.edge, o.i.at); }));
+      return { edge, width, place(left) {
+        items.forEach(i => {
+          pos[i.c.k] = { x: left + i.x, y: top[d] + (i.g ? drop(i.g) : 0), ...S[i.c.k] };
+          if (i.g) info[i.g.id] = { side: 1, y: top[d] + S[i.g.id].h + 3, ...S[i.g.id], reach: G.claim };
+          i.under?.place(left + i.at);
+        });
+      } };
+    };
+    const family = (c, d) => {
+      const edge = new Map();
+      const parts = below(c).map((g, n) => {
+        const inner = row(g.c, d), x = n ? apart(edge, inner.edge, G.group) : 0;
+        merge(edge, inner.edge, x); return { g, inner, x };
+      });
+      const last = parts.at(-1), mid = (parts[0].x + parts[0].inner.width / 2 + last.x + last.inner.width / 2) / 2;
+      const moved = new Map(); merge(moved, edge, -mid);
+      return { edge: moved, place(at) { parts.forEach(({ g, inner, x }) => {
+        inner.place(at - mid + x);
+        info[g.id] = { y: bar[d], base: top[d - 1] + tall[d - 1] + G.turn, arm: G.arm, ...S[g.id] };
+      }); } };
+    };
+    const all = row([this.root], 0);
+    const left = Math.min(...[...all.edge.values()].map(e => e[0])), right = Math.max(...[...all.edge.values()].map(e => e[1]));
+    all.place(2 - left);
+    return { pos, info, w: right - left + 4, h: top.at(-1) + tall.at(-1) + 4 };
+  }
+  draw(wide) {
+    const { pos, info, w, h } = this.at, spare = (wide - w) / 2;
+    this.host.style.height = `${h}px`;
+    const move = (e, x, y) => { e.style.transform = `translate(${x}px,${y}px)`; };
+    this.nodes.forEach(c => move(this.el[c.k], pos[c.k].x + spare, pos[c.k].y));
+    let out = '';
+    this.groups.filter(g => this.has(g.id)).forEach(g => {
+      const i = info[g.id];
+      const on = g.c.flatMap(c => [c, ...(c.g || []).filter(x => x.side && this.has(x.id)).map(x => x.c[0])]).map(c => pos[c.k]);
+      let x = Math.min(...on.map(p => p.x)) + spare; const r = Math.max(...on.map(p => p.x + p.w)) + spare;
+      let mid = (x + r) / 2, d;
+      if (i.side) {
+        const y = i.y;
+        d = `M${x - i.reach} ${y}H${r}M${r - 34} ${y + 7}l20 -14`;
+        if (this.el[g.id]) move(this.el[g.id], mid - i.w / 2, y - i.h - 2);
+      } else {
+        const from = pos[g.up.k], own = g.up.g.filter(q => !q.side), n = own.indexOf(g);
+        const c1 = from.x + spare + from.w / 2, x1 = own.length === 1 && Math.abs(mid - c1) < from.w / 2 - 14 ? mid : c1 + (n - (own.length - 1) / 2) * 16, y1 = from.y + from.h, y = i.y;
+        const near = Math.abs(mid - x1) < 2;
+        d = near ? `M${mid} ${y1}V${y}` : `M${x1} ${y1}V${i.base}H${mid}V${y}`;
+        const c = g.no ? 0 : i.arm;
+        d += `M${x + 1} ${y + i.arm}${c ? `Q${x + 1} ${y} ${x + 1 + c} ${y}` : `V${y}`}H${r - 1 - c}${c ? `Q${r - 1} ${y} ${r - 1} ${y + i.arm}` : `V${y + i.arm}`}`;
+        const slash = this.el[g.id] ? y - 14 : (y1 + y) / 2;
+        if (g.no) d += `M${mid - 11} ${slash + 5}l22 -10`;
+        if (this.el[g.id]) move(this.el[g.id], mid + 12, y - i.h - 2);
+      }
+      out += `<path class="${g.no ? 'no' : 'yes'}" data-id="${g.id}" stroke-linejoin="round" d="${d}"/>`;
+    });
+    this.svg.innerHTML = out;
+    this.light(this.lit);
+  }
+  light(ids) {
+    this.lit = ids;
+    this.nodes.forEach(c => this.el[c.k].classList.toggle('is-lit', ids.includes(String(c.k))));
+    this.svg.querySelectorAll('path').forEach(p => p.classList.toggle('is-lit', ids.includes(p.dataset.id)));
+  }
+}
+
+/* ---- turning the pages ---- */
+const pages = [...document.querySelectorAll('#story > section')];
+const HINT = 'Select a letter on the map to read that connection in words.';
+let map = null, which = null, at = -1, pinned = null;
+
+// mentions such as "Claims 3 and 4" or "Line C" light up what they name
+const MENTION = /\b(?:Claims?|Lines?|Inferences?)\s+(?:\d+|[A-G])\b(?:(?:,\s+(?:and\s+)?|\s+and\s+)(?:\d+|[A-G])\b)*/g;
+pages.filter(p => p.dataset.map).forEach(p => {
+  const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), texts = [];
+  while (walk.nextNode()) texts.push(walk.currentNode);
+  texts.forEach(node => {
+    const s = node.data, found = [...s.matchAll(MENTION)];
+    if (!found.length) return;
+    const bits = document.createDocumentFragment(); let from = 0;
+    found.forEach(m => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ref'; b.textContent = m[0];
+      b.dataset.refs = m[0].match(/\b(\d+|[A-G])\b/g).join(' '); b.setAttribute('aria-pressed', 'false');
+      bits.append(s.slice(from, m.index), b); from = m.index + m[0].length;
+    });
+    bits.append(s.slice(from)); node.replaceWith(bits);
+  });
+});
+
+const ids = el => (el ? (el.dataset.refs ? el.dataset.refs.split(' ') : around(el.dataset.id)) : []);
+/** A connection and the claims it joins. */
+const around = l => { const g = map.groups.find(x => x.id === l); return [l, String(g.up.k), ...g.c.map(c => String(c.k)), ...(g.side ? [g.up.up.id] : [])]; };
+function paint(el) {
+  map?.light(ids(el));
+  document.querySelectorAll('.ref').forEach(b => { b.classList.toggle('is-lit', b === el); b.setAttribute('aria-pressed', b === pinned); });
+  document.querySelectorAll('#map .tag').forEach(b => b.setAttribute('aria-pressed', b === pinned));
+}
+function pin(el) {
+  pinned = el === pinned ? null : el;
+  paint(pinned);
+  const g = pinned?.dataset.id && map.groups.find(x => x.id === pinned.dataset.id);
+  $('say').textContent = g ? `${name(g)}: ${read(g)}` : HINT;
+}
+
+function turn(n, focus = true) {
+  n = Math.max(0, Math.min(pages.length, n));
+  if (n === at) return;
+  at = n; pinned = null;
+  const p = pages[n - 1];
+  $('cover').hidden = !!p; $('top').hidden = $('desk').hidden = $('bar').hidden = !p;
+  pages.forEach(x => { x.hidden = x !== p; });
+  if (p) {
+    const { ch, map: m, show } = p.dataset;
+    $('chapter').textContent = TITLES[ch];
+    $('count').textContent = `Page ${n} of ${pages.length}`;
+    $('next').textContent = n === pages.length ? 'Cover' : 'Next';
+    document.querySelectorAll('header [data-ch]').forEach(b => (b.dataset.ch === ch ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    $('book').hidden = !m; $('desk').classList.toggle('is-wide', !m);
+    if (m) {
+      if (m !== which) { map = new ArgMap($('map'), MAPS[m]); which = m; }
+      map.lit = []; map.show(show === 'all' ? null : new Set(show.split(' ')));
+      $('say').textContent = HINT; paint(null);
+      // a map taller than its page is scrolled to what has just been added
+      const fresh = [...$('map').querySelectorAll('.box.is-new')], view = $('view');
+      if (fresh.length) view.scrollTop += Math.max(...fresh.map(e => e.getBoundingClientRect().bottom)) - view.getBoundingClientRect().bottom + 8;
+      else view.scrollTop = 0;
+    } else minis.forEach(x => x.fit());
+  }
+  try { history.replaceState(null, '', p ? `#page-${n}` : '#cover'); } catch {}
+  scrollTo(0, 0);
+  if (focus) $(p ? 'chapter' : 'title').focus({ preventScroll: true });
+}
+const minis = [...document.querySelectorAll('[data-mini]')].map(e => new ArgMap(e, MINI[e.dataset.mini]));
+const fromHash = () => Number((/^#page-(\d+)$/.exec(location.hash) || [])[1] || 0);
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.to) turn(+b.dataset.to);
+  else if (b.dataset.ch) turn(pages.findIndex(p => p.dataset.ch === b.dataset.ch) + 1);
+  else if (b.id === 'back') turn(at - 1);
+  else if (b.id === 'next') turn(at === pages.length ? 0 : at + 1);
+  else if (b.matches('.ref, .tag')) pin(b);
+});
+document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && map) { const b = e.target.closest?.('.ref, .tag'); paint(b || pinned); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pinned) pin(pinned); });
+addEventListener('hashchange', () => turn(fromHash()));
+const refit = () => { [map, ...minis].forEach(m => { if (m) { m.key = null; m.fit(); } }); };
+addEventListener('resize', refit);
+document.fonts?.ready.then(refit);
+
+/* ---- the necklace on the cover: stones that turn to empty outlines ---- */
+{
+  const N = 23; let s = '';
+  const gem = (x, y, r, solid) => {
+    const p = (a, q) => `${(x + q * Math.cos(a)).toFixed(1)},${(y + q * Math.sin(a)).toFixed(1)}`;
+    const ring = [...Array(8)].map((_, i) => i * Math.PI / 4 + Math.PI / 8);
+    if (!solid) return `<polygon points="${ring.map(a => p(a, r)).join(' ')}" fill="none" stroke="#c5ebff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".75"/>`;
+    const tint = ['#fff', '#dff4ff', '#a9d9f2', '#7fb9da', '#8ec6e4', '#b9e3f8', '#eefaff', '#fff'];
+    return ring.map((a, i) => `<polygon points="${p(a, r)} ${p(ring[(i + 1) % 8], r)} ${p(ring[(i + 1) % 8], r * .52)} ${p(a, r * .52)}" fill="${tint[(i + 4) % 8]}"/>`).join('')
+      + `<polygon points="${ring.map(a => p(a, r * .53)).join(' ')}" fill="#eaf8ff"/><polygon points="${p(ring[3], r * .5)} ${p(ring[4], r * .5)} ${p(ring[5], r * .5)} ${x},${y}" fill="#fff"/>`;
+  };
+  s += '<ellipse cx="300" cy="215" rx="292" ry="205" fill="#330c2b"/><ellipse cx="300" cy="200" rx="250" ry="165" fill="#3d1034"/>';
+  for (let i = 0; i < N; i++) {
+    const u = i / (N - 1) * 2 - 1, a = Math.PI / 2 - u * 2.25;
+    const x = 300 + 205 * Math.cos(a), y = 178 + 142 * Math.sin(a);
+    s += gem(x, y, 11 + 10 * (1 - Math.abs(u)), i < 13);
+  }
+  s += gem(300, 368, 30, true) + '<path d="M118 60l5 17 17 5-17 5-5 17-5-17-17-5 17-5z M322 338l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fff"/>';
+  $('necklace').innerHTML = s;
+}
+turn(fromHash(), false);
+}
+</script>
+</body>
+</html>
